@@ -12,22 +12,54 @@ struct ArticleListScreen: View {
     
     var body: some View {
         VStack(spacing: 0) {
-            Picker("Рубрика", selection: $viewModel.rubric) {
-                ForEach(Rubric.allCases) { rubric in
-                    Text(rubric.title).tag(rubric)
-                }
+            rubricPicker
+            list
+        }
+        .background(Color(.systemBackground))
+        .navigationTitle("HomeWork 2")
+    }
+    
+    private var rubricPicker: some View {
+        Picker("Рубрика", selection: $viewModel.rubric) {
+            ForEach(Rubric.allCases) { rubric in
+                Text(rubric.title).tag(rubric)
             }
-            .pickerStyle(.segmented)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-            
-            List(viewModel.articles) { article in
+        }
+        .pickerStyle(.segmented)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+    }
+    
+    private var list: some View {
+        List {
+            ForEach(viewModel.articles) { article in
                 ArticleRow(article: article)
                     .listRowSeparator(.hidden)
+                    .onAppear { triggerPagingIfLast(article) }
             }
-            .listStyle(.plain)
+            
+            if viewModel.nextPage != nil {
+                HStack {
+                    Spacer()
+                    ProgressView().padding(.vertical, 12)
+                    Spacer()
+                }
+                .listRowSeparator(.hidden)
+            }
+            
+            if let error = viewModel.errorMessage {
+                Text(error)
+                    .foregroundStyle(.red)
+                    .listRowSeparator(.hidden)
+            }
         }
-        .navigationTitle("HomeWork 2")
-        .task { await viewModel.load() }
+        .listStyle(.plain)
+        .task { await viewModel.loadNextPageIfNeeded() }
+        .refreshable { await viewModel.reload() }
+    }
+    
+    private func triggerPagingIfLast(_ article: Article) {
+        guard article.id == viewModel.articles.last?.id else { return }
+        Task { await viewModel.loadNextPageIfNeeded() }
     }
 }
