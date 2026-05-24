@@ -11,7 +11,9 @@ import SwiftUI
 struct HomeWork2App: App {
     var body: some Scene {
         WindowGroup {
-            Text("HomeWork 2")
+            NavigationStack {
+                ArticleListScreen()
+            }
         }
     }
 }
