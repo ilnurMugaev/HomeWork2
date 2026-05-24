@@ -9,7 +9,9 @@ import SwiftUI
 
 struct ArticleRow: View {
     let article: Article
+    let flying: Bool
     let onTap: () -> Void
+    let onFlyComplete: () -> Void
     
     var body: some View {
         Button(action: onTap) {
@@ -42,5 +44,6 @@ struct ArticleRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .flyAway(active: flying, onComplete: onFlyComplete)
     }
 }

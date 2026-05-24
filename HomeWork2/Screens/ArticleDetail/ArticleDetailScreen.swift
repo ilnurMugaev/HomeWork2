@@ -12,6 +12,7 @@ struct ArticleDetailScreen: View {
     @EnvironmentObject private var router: Router
     
     @StateObject private var viewModel = ArticleDetailViewModel()
+    @StateObject private var selection = FlyAwaySelection<Article>()
     
     var body: some View {
         ScrollView {
@@ -73,8 +74,17 @@ struct ArticleDetailScreen: View {
     private var relatedList: some View {
         LazyVStack(spacing: 8) {
             ForEach(viewModel.items) { item in
-                ArticleRow(article: item, onTap: { router.showRelated(item) })
-                    .padding(.horizontal, 16)
+                ArticleRow(
+                    article: item,
+                    flying: selection.isFlying(item),
+                    onTap: {
+                        selection.select(item) {
+                            router.showRelated(item)
+                        }
+                    },
+                    onFlyComplete: { selection.completeAnimation() }
+                )
+                .padding(.horizontal, 16)
             }
             if viewModel.isLoading {
                 ProgressView().padding(.vertical, 12)

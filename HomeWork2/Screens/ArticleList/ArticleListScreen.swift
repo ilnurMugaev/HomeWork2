@@ -10,6 +10,7 @@ import SwiftUI
 struct ArticleListScreen: View {
     @EnvironmentObject private var router: Router
     @StateObject private var viewModel = ArticleListViewModel()
+    @StateObject private var selection = FlyAwaySelection<Article>()
     
     var body: some View {
         VStack(spacing: 0) {
@@ -34,9 +35,18 @@ struct ArticleListScreen: View {
     private var list: some View {
         List {
             ForEach(viewModel.articles) { article in
-                ArticleRow(article: article, onTap: { router.showDetail(article) })
-                    .listRowSeparator(.hidden)
-                    .onAppear { triggerPagingIfLast(article) }
+                ArticleRow(
+                    article: article,
+                    flying: selection.isFlying(article),
+                    onTap: {
+                        selection.select(article) {
+                            router.showDetail(article)
+                        }
+                    },
+                    onFlyComplete: { selection.completeAnimation() }
+                )
+                .listRowSeparator(.hidden)
+                .onAppear { triggerPagingIfLast(article) }
             }
             
             if viewModel.nextPage != nil {
