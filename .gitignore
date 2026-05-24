@@ -1,0 +1,23 @@
+## macOS
+.DS_Store
+
+## Xcode user data
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+
+## Build
+build/
+DerivedData/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+
+## Swift Package Manager
+.swiftpm/
+.build/
+Package.resolved
+
+## Misc
+*.swp
+*.log
