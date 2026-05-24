@@ -11,9 +11,7 @@ import SwiftUI
 struct HomeWork2App: App {
     var body: some Scene {
         WindowGroup {
-            NavigationStack {
-                ArticleListScreen()
-            }
+            RootView()
         }
     }
 }

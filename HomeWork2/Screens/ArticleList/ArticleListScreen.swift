@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ArticleListScreen: View {
+    @EnvironmentObject private var router: Router
     @StateObject private var viewModel = ArticleListViewModel()
     
     var body: some View {
@@ -33,7 +34,7 @@ struct ArticleListScreen: View {
     private var list: some View {
         List {
             ForEach(viewModel.articles) { article in
-                ArticleRow(article: article)
+                ArticleRow(article: article, onTap: { router.showDetail(article) })
                     .listRowSeparator(.hidden)
                     .onAppear { triggerPagingIfLast(article) }
             }
